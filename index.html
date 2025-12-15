@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Pinball R/S Save Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>HOENN PINBALL DEX</h1>
+      <div class="header-decoration">
+        <div class="orb ruby"></div>
+        <div class="orb sapphire"></div>
+      </div>
+    </header>
+
+    <main>
+      <section id="upload-section" class="card">
+        <div class="upload-container">
+          <h2 class="pixel-font">INSERT CARTRIDGE</h2>
+          <p>Upload your .sav file to inspect your Pokedex</p>
+          <label for="save-file-input" class="upload-btn">
+            <span>SELECT FILE</span>
+            <input type="file" id="save-file-input" accept=".sav" />
+          </label>
+          <button id="demo-mode-btn" class="secondary-btn">DEMO MODE</button>
+        </div>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="stats-bar card">
+          <div class="stats-row">
+            <div>
+              <span class="label">CAUGHT:</span>
+              <span id="caught-count" class="value">0</span>
+            </div>
+            <div>
+              <span class="label">SEEN:</span>
+              <span id="seen-count" class="value">0</span>
+            </div>
+            <div>
+              <span class="label">MISSING:</span>
+              <span id="missing-count" class="value">205</span>
+            </div>
+          </div>
+          <div class="progress-container">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search Pokémon..." class="search-input">
+          </div>
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="caught">CAUGHT</button>
+            <button class="filter-btn" data-filter="missing">MISSING</button>
+          </div>
+        </div>
+
+        <div id="pokedex-grid" class="pokedex-grid">
+          <!-- Pokemon Cards Injected Here -->
+        </div>
+      </section>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal card">
+        <button id="close-modal" class="close-btn">X</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+  </div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+
+</html>
